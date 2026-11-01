@@ -1,0 +1,52 @@
+@model StudentProfile
+@{
+    ViewData["Title"] = "Мен туралы";
+}
+<div class="page-heading" data-reveal>
+    <p class="eyebrow">Өмірбаян және білім</p>
+    <h1>Мен туралы</h1>
+    <p class="lead">@Model.ShortBio</p>
+</div>
+
+<section class="content-section" aria-labelledby="bio-heading" data-reveal>
+    <div class="section-heading"><span class="section-index" aria-hidden="true">01</span><h2 id="bio-heading">Қысқаша өмірбаяным</h2></div>
+    <p class="prose">@Model.Biography</p>
+</section>
+
+<section class="content-section" aria-labelledby="education-heading" data-reveal>
+    <div class="section-heading"><span class="section-index" aria-hidden="true">02</span><h2 id="education-heading">Білімім</h2></div>
+    <div class="education-block">
+        <h3>@Model.University</h3>
+        <p>@Model.Specialty · @Model.Group</p>
+        <p class="muted">@Model.EducationDetails</p>
+    </div>
+</section>
+
+<section class="content-section" aria-labelledby="about-skills-heading" data-reveal>
+    <div class="section-heading"><span class="section-index" aria-hidden="true">03</span><h2 id="about-skills-heading">Дағдыларым</h2></div>
+    <p class="muted skills-intro">Мына технологияларды үйреніп, оқу тапсырмаларында қолданып жүрмін. Әр жаңа жоба — оларды жақсырақ түсінуге мүмкіндік.</p>
+    @if (Model.Skills.Count > 0)
+    {
+        <ul class="skill-list">
+            @foreach (var skill in Model.Skills)
+            {
+                <li><span aria-hidden="true">↗</span> @skill</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="muted">Дағдылар әлі қосылмаған.</p>
+    }
+</section>
+
+<section class="content-section" aria-labelledby="subjects-heading" data-reveal>
+    <div class="section-heading"><span class="section-index" aria-hidden="true">04</span><h2 id="subjects-heading">Ұнайтын пәндерім</h2></div>
+    <p class="prose">Ғылымдағы сұрақтар да, бағдарламалаудағы есептер де қызық. Маған ерекше ұнайтын пәндер:</p>
+    <ul class="subject-list">
+        @for (var i = 0; i < Model.FavoriteSubjects.Count; i++)
+        {
+            <li><span class="subject-number" aria-hidden="true">@((i + 1).ToString("00"))</span><span>@Model.FavoriteSubjects[i]</span><span class="subject-symbol" aria-hidden="true">↗</span></li>
+        }
+    </ul>
+</section>

@@ -1,0 +1,42 @@
+@model StudentProfile
+@{
+    ViewData["Title"] = "Басты бет";
+}
+<section class="intro" aria-labelledby="intro-heading">
+    <div class="intro-topline" data-reveal><p class="eyebrow">Студент. Ізденіс. Тәжірибе.</p><span class="edition-label">@Model.Group / @Model.Age жас</span></div>
+    <h1 id="intro-heading" data-reveal>Сәлем, мен —<br /><span class="name-accent">@Model.FirstName<span class="title-period">.</span></span></h1>
+    <p class="hero-note" data-reveal>Кодты үйренемін.<br />Әлемді зерттеймін.</p>
+    <p class="lead" data-reveal>@Model.ShortBio</p>
+    <div class="actions" data-reveal>
+        <a class="button button-primary" asp-controller="Info" asp-action="Portfolio">Жобаларымды көру <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="explore-link" href="#study-heading">Танысуды жалғастыру <span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="content-section" aria-labelledby="study-heading" data-reveal>
+    <div class="section-heading"><span class="section-index" aria-hidden="true">01</span><h2 id="study-heading">Қазір оқып жүргенім</h2></div>
+    <dl class="detail-list">
+        <div><dt>Университет</dt><dd>@Model.University</dd></div>
+        <div><dt>Мамандық</dt><dd>@Model.Specialty</dd></div>
+        <div><dt>Топ</dt><dd>@Model.Group</dd></div>
+    </dl>
+</section>
+
+<section class="content-section interests-preview" aria-labelledby="interests-preview-heading" data-reveal>
+    <div class="section-heading"><span class="section-index" aria-hidden="true">02</span><h2 id="interests-preview-heading">Мені қызықтыратын әлем</h2></div>
+    <div class="subject-strip">
+        @for (var i = 0; i < Model.FavoriteSubjects.Count; i++)
+        {
+            <a asp-controller="Info" asp-action="About" asp-fragment="subjects-heading"><span class="subject-number" aria-hidden="true">@((i + 1).ToString("00"))</span>@Model.FavoriteSubjects[i]<span class="subject-arrow" aria-hidden="true">↗</span></a>
+        }
+    </div>
+</section>
+
+<section class="content-section page-link-section" aria-labelledby="portfolio-heading" data-reveal>
+    <div>
+        <p class="eyebrow">Оқу тәжірибем</p>
+        <h2 id="portfolio-heading">Үйренгенімді жобада қолданамын.</h2>
+        <p>Оқу барысында жасаған жұмыстарым мен олардың сипаттамалары портфолио бетінде жинақталған.</p>
+    </div>
+    <a class="text-link" asp-controller="Info" asp-action="Portfolio">Портфолиоға өту <span aria-hidden="true">→</span></a>
+</section>

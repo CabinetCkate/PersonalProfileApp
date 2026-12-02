@@ -61,3 +61,18 @@ dotnet run --project PersonalProfileApp
 - Сурет түрі, өлшемі және magic bytes тексерісі
 - Аватар жоқ жағдайда FirstName/LastName алғашқы әріптерінен белгіше
 - Seed арқылы кемінде 12 тест студенті
+
+## Тест және рефлексия
+
+Қолмен тексеру сценарийлері, бақылау тесті жауаптары, рефлексия және күтілетін нәтижелер [docs/VERIFICATION.md](docs/VERIFICATION.md) файлында келтірілген.
+
+## Скриншоттар
+
+6 скриншот `docs/screenshots/` қалтасында сақталған:
+
+1. `01-page-1.png` — 1-бет
+2. `02-search-result.png` — іздеу нәтижесі
+3. `03-empty-result.png` — бос нәтиже
+4. `04-page-2.png` — 2-бет
+5. `05-valid-image.png` — дұрыс сурет
+6. `06-invalid-extension.png` — дұрыс емес кеңейтім қатесі

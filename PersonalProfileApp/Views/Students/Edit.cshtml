@@ -1,0 +1,34 @@
+@model PersonalProfileApp.Models.Student
+@{
+    ViewData["Title"] = "Студентті өзгерту";
+}
+
+<h1>Студентті өзгерту</h1>
+<partial name="_StudentAvatar" model="Model" />
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly"></div>
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" />
+        <span asp-validation-for="LastName"></span>
+    </div>
+    <div>
+        <label asp-for="Specialty"></label>
+        <input asp-for="Specialty" />
+        <span asp-validation-for="Specialty"></span>
+    </div>
+    <div>
+        <label for="ProfileImage">Жаңа аватар</label>
+        <input type="file" id="ProfileImage" name="ProfileImage" accept="image/jpeg,image/png" />
+        @Html.ValidationMessage("ProfileImage")
+    </div>
+    <button type="submit">Сақтау</button>
+    <a asp-action="Index">Кері</a>
+</form>

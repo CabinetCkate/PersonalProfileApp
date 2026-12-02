@@ -1,112 +1,19 @@
-@model StudentProfile
-@{
-    var action = ViewContext.RouteData.Values["action"]?.ToString();
-}
 <!DOCTYPE html>
 <html lang="kk">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="@Model.FullName — @Model.University студенті. Бағдарламалау, ғылым және оқу жобалары." />
-    <meta name="theme-color" content="#175cde" />
-    <title>@ViewData["Title"] | @Model.FullName</title>
+    <title>@ViewData["Title"] - PersonalProfileApp</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
-    <script src="~/js/site.js" asp-append-version="true" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Негізгі мазмұнға өту</a>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" asp-controller="Info" asp-action="Index" aria-label="Жеке портфолио — басты бет">
-                <span class="brand-mark" aria-hidden="true">@Model.Initials</span>
-                <span>@Model.FirstName<span class="brand-caption">Жеке портфолио</span></span>
-            </a>
-            <nav class="main-nav" aria-label="Негізгі навигация">
-                <a asp-controller="Info" asp-action="Index" class="@(action == "Index" ? "active" : null)" aria-current="@(action == "Index" ? "page" : null)">Басты бет</a>
-                <a asp-controller="Info" asp-action="About" class="@(action == "About" ? "active" : null)" aria-current="@(action == "About" ? "page" : null)">Мен туралы</a>
-                <a asp-controller="Info" asp-action="Portfolio" class="@(action == "Portfolio" ? "active" : null)" aria-current="@(action == "Portfolio" ? "page" : null)">Портфолио</a>
-            </nav>
-        </div>
+    <header>
+        <nav>
+            <a asp-controller="Students" asp-action="Index">Студенттер</a>
+        </nav>
     </header>
-
-    <div class="container page-grid">
-        <main id="main-content" class="page-content" tabindex="-1">
-            @RenderBody()
-        </main>
-        <aside class="profile-panel" aria-label="Студенттің жеке визиткасы">
-            <div class="identity-art" aria-hidden="true">
-                <span class="identity-coordinate">&lt;student /&gt;</span>
-                <span class="identity-orbit"></span>
-                <span class="identity-initials">@Model.Initials</span>
-                <span class="identity-caption">Ғылым × Код</span>
-            </div>
-            <div class="profile-body">
-            <p class="eyebrow">Студенттің визиткасы</p>
-            <h2 class="profile-name">@Model.FullName</h2>
-            <p class="profile-university">@Model.University</p>
-            <dl class="profile-facts">
-                <div><dt>Мамандығым</dt><dd>@Model.Specialty</dd></div>
-                <div><dt>Тобым</dt><dd>@Model.Group</dd></div>
-                <div><dt>Жасым</dt><dd>@Model.Age жаста</dd></div>
-            </dl>
-            <section class="sidebar-section" aria-labelledby="skills-heading">
-                <h2 id="skills-heading" class="small-heading">Дағдыларым <span class="learning-label">үйреніп жүрмін</span></h2>
-                @if (Model.Skills.Count > 0)
-                {
-                    <ul class="tag-list">
-                        @foreach (var skill in Model.Skills)
-                        {
-                            <li>@skill</li>
-                        }
-                    </ul>
-                }
-                else
-                {
-                    <p class="small-note">Дағдылар әлі қосылмаған.</p>
-                }
-            </section>
-            <section id="contact" class="sidebar-section" aria-labelledby="contact-heading">
-                <h2 id="contact-heading" class="small-heading">Байланыс</h2>
-                <dl class="contact-list">
-                    <div>
-                        <dt>Email</dt>
-                        <dd>
-                            @if (!string.IsNullOrWhiteSpace(Model.Email))
-                            {
-                                <a href="mailto:@Model.Email">@Model.Email</a>
-                            }
-                            else
-                            {
-                                <span class="placeholder">[email қосыңыз]</span>
-                            }
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>GitHub</dt>
-                        <dd>
-                            @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
-                            {
-                                <a href="@Model.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub профилім <span aria-hidden="true">↗</span><span class="sr-only"> (жаңа бетте ашылады)</span></a>
-                            }
-                            else
-                            {
-                                <span class="placeholder">[GitHub сілтемесін қосыңыз]</span>
-                            }
-                        </dd>
-                    </div>
-                </dl>
-            </section>
-            </div>
-        </aside>
-
-    </div>
-
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span>@Model.FullName · Жеке портфолио</span>
-            <span>Ғылымға қызығу. Кодпен тәжірибе.</span>
-        </div>
-    </footer>
+    <main>
+        @RenderBody()
+    </main>
 </body>
 </html>

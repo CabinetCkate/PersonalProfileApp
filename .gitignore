@@ -15,7 +15,8 @@ TestResults/
 *.userosscache
 *.sln.docstates
 
-# Local publish output and private settings
+# Local SDK, publish output and private settings
+.dotnet/
 **/publish/
 **/Properties/PublishProfiles/*.pubxml.user
 **/appsettings.Local.json
@@ -30,3 +31,12 @@ TestResults/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# SQLite runtime database
+*.db
+*.db-shm
+*.db-wal
+
+# User-uploaded student avatars
+PersonalProfileApp/wwwroot/uploads/*
+!PersonalProfileApp/wwwroot/uploads/.gitkeep

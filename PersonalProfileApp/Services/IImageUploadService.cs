@@ -1,0 +1,10 @@
+using Microsoft.AspNetCore.Http;
+
+namespace PersonalProfileApp.Services;
+
+public interface IImageUploadService
+{
+    Task<(bool IsValid, string? Error)> ValidateAsync(IFormFile? file, CancellationToken cancellationToken = default);
+    Task<string> SaveAsync(IFormFile file, string webRootPath, CancellationToken cancellationToken = default);
+    void Delete(string? relativePath, string webRootPath);
+}

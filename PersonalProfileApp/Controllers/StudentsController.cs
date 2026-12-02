@@ -1,0 +1,194 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PersonalProfileApp.Data;
+using PersonalProfileApp.Models;
+using PersonalProfileApp.Services;
+
+namespace PersonalProfileApp.Controllers;
+
+public class StudentsController(
+    ApplicationDbContext context,
+    IImageUploadService imageUploadService,
+    IWebHostEnvironment environment) : Controller
+{
+    private const int PageSize = 5;
+
+    public async Task<IActionResult> Index(string? searchString, int pageNumber = 1)
+    {
+        pageNumber = Math.Max(pageNumber, 1);
+        searchString = searchString?.Trim();
+
+        IQueryable<Student> studentsQuery = context.Students.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(searchString))
+        {
+            studentsQuery = studentsQuery.Where(s =>
+                s.FirstName.Contains(searchString) ||
+                s.LastName.Contains(searchString) ||
+                s.Specialty.Contains(searchString));
+        }
+
+        var totalCount = await studentsQuery.CountAsync();
+        var totalPages = (int)Math.Ceiling(totalCount / (double)PageSize);
+        if (totalPages == 0)
+        {
+            totalPages = 1;
+        }
+
+        if (pageNumber > totalPages)
+        {
+            pageNumber = totalPages;
+        }
+
+        var students = await studentsQuery
+            .OrderBy(s => s.Id)
+            .Skip((pageNumber - 1) * PageSize)
+            .Take(PageSize)
+            .ToListAsync();
+
+        var viewModel = new StudentListViewModel
+        {
+            Students = students,
+            SearchString = searchString,
+            PageNumber = pageNumber,
+            TotalPages = totalPages,
+            HasPreviousPage = pageNumber > 1,
+            HasNextPage = pageNumber < totalPages
+        };
+
+        return View(viewModel);
+    }
+
+    public async Task<IActionResult> Details(int? id)
+    {
+        if (id is null)
+        {
+            return NotFound();
+        }
+
+        var student = await context.Students
+            .AsNoTracking()
+            .FirstOrDefaultAsync(s => s.Id == id.Value);
+
+        return student is null ? NotFound() : View(student);
+    }
+
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(2 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 2 * 1024 * 1024)]
+    public async Task<IActionResult> Create(Student student, IFormFile? profileImage, CancellationToken cancellationToken)
+    {
+        if (profileImage is not null)
+        {
+            var validation = await imageUploadService.ValidateAsync(profileImage, cancellationToken);
+            if (!validation.IsValid)
+            {
+                ModelState.AddModelError("ProfileImage", validation.Error ?? "Жарамсыз сурет.");
+            }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(student);
+        }
+
+        if (profileImage is not null)
+        {
+            student.ProfileImagePath = await imageUploadService.SaveAsync(
+                profileImage,
+                environment.WebRootPath,
+                cancellationToken);
+        }
+
+        context.Add(student);
+        await context.SaveChangesAsync(cancellationToken);
+        return RedirectToAction(nameof(Index));
+    }
+
+    public async Task<IActionResult> Edit(int? id)
+    {
+        if (id is null)
+        {
+            return NotFound();
+        }
+
+        var student = await context.Students.FindAsync(id.Value);
+        return student is null ? NotFound() : View(student);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(2 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 2 * 1024 * 1024)]
+    public async Task<IActionResult> Edit(int id, Student student, IFormFile? profileImage, CancellationToken cancellationToken)
+    {
+        if (id != student.Id)
+        {
+            return NotFound();
+        }
+
+        if (profileImage is not null)
+        {
+            var validation = await imageUploadService.ValidateAsync(profileImage, cancellationToken);
+            if (!validation.IsValid)
+            {
+                ModelState.AddModelError("ProfileImage", validation.Error ?? "Жарамсыз сурет.");
+            }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(student);
+        }
+
+        var existing = await context.Students.FindAsync(id);
+        if (existing is null)
+        {
+            return NotFound();
+        }
+
+        var oldImagePath = existing.ProfileImagePath;
+        existing.FirstName = student.FirstName;
+        existing.LastName = student.LastName;
+        existing.Specialty = student.Specialty;
+
+        if (profileImage is not null)
+        {
+            existing.ProfileImagePath = await imageUploadService.SaveAsync(
+                profileImage,
+                environment.WebRootPath,
+                cancellationToken);
+        }
+
+        await context.SaveChangesAsync(cancellationToken);
+
+        if (profileImage is not null)
+        {
+            imageUploadService.Delete(oldImagePath, environment.WebRootPath);
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var student = await context.Students.FindAsync(id);
+        if (student is null)
+        {
+            return NotFound();
+        }
+
+        var oldImagePath = student.ProfileImagePath;
+        context.Students.Remove(student);
+        await context.SaveChangesAsync();
+        imageUploadService.Delete(oldImagePath, environment.WebRootPath);
+        return RedirectToAction(nameof(Index));
+    }
+}

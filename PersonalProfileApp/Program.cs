@@ -1,6 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using PersonalProfileApp.Data;
+using PersonalProfileApp.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Контроллерлер мен Razor View үшін MVC сервистерін тіркейміз.
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -11,24 +17,15 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    // Жарияланған ортада ішкі қате туралы мәліметті көрсетпейміз.
-    app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
-    {
-        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        context.Response.ContentType = "text/plain; charset=utf-8";
-        await context.Response.WriteAsync("Қате орын алды. Кейінірек қайта көріңіз.");
-    }));
+    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
-    app.UseHttpsRedirection();
 }
 
-// wwwroot ішіндегі CSS және басқа статикалық файлдарды ұсынады.
+app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-
-// / мекенжайы әдепкіде InfoController.Index Action-ына келеді.
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Info}/{action=Index}/{id?}");
+    pattern: "{controller=Students}/{action=Index}/{id?}");
 
 app.Run();

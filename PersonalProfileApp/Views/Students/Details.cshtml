@@ -1,0 +1,16 @@
+@model PersonalProfileApp.Models.Student
+@{
+    ViewData["Title"] = "Студент";
+}
+
+<h1>Студент туралы</h1>
+<partial name="_StudentAvatar" model="Model" />
+<dl>
+    <dt>Аты</dt><dd>@Model.FirstName</dd>
+    <dt>Тегі</dt><dd>@Model.LastName</dd>
+    <dt>Мамандық</dt><dd>@Model.Specialty</dd>
+</dl>
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Өзгерту</a>
+    <a asp-action="Index">Кері</a>
+</p>

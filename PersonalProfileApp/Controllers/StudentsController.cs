@@ -94,6 +94,10 @@ public class StudentsController(
 
         if (!ModelState.IsValid)
         {
+            if (profileImage is not null)
+            {
+                ViewData["ProfileImageFileName"] = profileImage.FileName;
+            }
             return View(student);
         }
 
@@ -143,6 +147,10 @@ public class StudentsController(
 
         if (!ModelState.IsValid)
         {
+            if (profileImage is not null)
+            {
+                ViewData["ProfileImageFileName"] = profileImage.FileName;
+            }
             return View(student);
         }
 

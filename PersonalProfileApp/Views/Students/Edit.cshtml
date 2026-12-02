@@ -27,6 +27,10 @@
     <div>
         <label for="ProfileImage">Жаңа аватар</label>
         <input type="file" id="ProfileImage" name="ProfileImage" accept="image/jpeg,image/png" />
+        @if (ViewData["ProfileImageFileName"] is string selectedFileName)
+        {
+            <p>Таңдалған файл: <strong>@selectedFileName</strong></p>
+        }
         @Html.ValidationMessage("ProfileImage")
     </div>
     <button type="submit">Сақтау</button>

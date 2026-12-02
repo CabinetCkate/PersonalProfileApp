@@ -104,4 +104,6 @@ dotnet run --project PersonalProfileApp
 
 ![Қате кеңейтім](docs/screenshots/06-invalid-extension.png)
 
-Create формасында `.txt` немесе рұқсат етілмеген кеңейтім таңдалған жағдайда жіберілмейді және кеңейтім қатесі шығады.
+`invalid-extension.txt` файлы таңдалып, жіберілген. Сервер `.txt` кеңейтімін қабылдамайды; скриншотта таңдалған файл атауы мен кеңейтім қатесі бірге көрінеді.
+
+Қосымша [таңдаудан бұрынғы скриншотта](docs/screenshots/06-invalid-extension-selected.png) файл енгізу өрісінде `invalid-extension.txt` нақты таңдалғаны көрінеді.

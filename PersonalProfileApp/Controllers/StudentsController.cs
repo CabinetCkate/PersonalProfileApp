@@ -101,16 +101,27 @@ public class StudentsController(
             return View(student);
         }
 
+        string? uploadedImagePath = null;
         if (profileImage is not null)
         {
-            student.ProfileImagePath = await imageUploadService.SaveAsync(
+            uploadedImagePath = await imageUploadService.SaveAsync(
                 profileImage,
                 environment.WebRootPath,
                 cancellationToken);
+            student.ProfileImagePath = uploadedImagePath;
         }
 
         context.Add(student);
-        await context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        catch
+        {
+            imageUploadService.Delete(uploadedImagePath, environment.WebRootPath);
+            throw;
+        }
+
         return RedirectToAction(nameof(Index));
     }
 
@@ -165,15 +176,25 @@ public class StudentsController(
         existing.LastName = student.LastName;
         existing.Specialty = student.Specialty;
 
+        string? uploadedImagePath = null;
         if (profileImage is not null)
         {
-            existing.ProfileImagePath = await imageUploadService.SaveAsync(
+            uploadedImagePath = await imageUploadService.SaveAsync(
                 profileImage,
                 environment.WebRootPath,
                 cancellationToken);
+            existing.ProfileImagePath = uploadedImagePath;
         }
 
-        await context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        catch
+        {
+            imageUploadService.Delete(uploadedImagePath, environment.WebRootPath);
+            throw;
+        }
 
         if (profileImage is not null)
         {

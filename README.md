@@ -107,3 +107,21 @@ dotnet run --project PersonalProfileApp
 `invalid-extension.txt` файлы таңдалып, жіберілген. Сервер `.txt` кеңейтімін қабылдамайды; скриншотта таңдалған файл атауы мен кеңейтім қатесі бірге көрінеді.
 
 Қосымша [таңдаудан бұрынғы скриншотта](docs/screenshots/06-invalid-extension-selected.png) файл енгізу өрісінде `invalid-extension.txt` нақты таңдалғаны көрінеді.
+
+### 12. 2 MB шектеуі
+
+![2 MB шектеуі](docs/screenshots/12-size-limit-selected.png)
+
+`oversize.png` файл өлшемі 2 MB-тан асатын тест-файл болып, таңдалған күйі скриншотта көрінеді.
+
+### 13. GIF кеңейтіміне жол бермеу
+
+![GIF қатесі](docs/screenshots/13-gif-extension.png)
+
+`sample.gif` таңдалғанда модель `.jpg`, `.jpeg` немесе `.png` whitelist қатесін қайтарады.
+
+### 14. Magic bytes тексерісі
+
+![Magic bytes қатесі](docs/screenshots/14-magic-bytes.png)
+
+`fake.png` PNG деп аталғанымен, мазмұны PNG сигнатурасына сәйкес келмейді; «Файлдың мазмұны PNG форматымен сәйкес емес» қатесі шығады.

@@ -66,8 +66,19 @@ public class ImageUploadService : IImageUploadService
 
         var fileName = $"{Guid.NewGuid():N}{extension}";
         var fullPath = Path.Combine(uploadDirectory, fileName);
-        await using var stream = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-        await file.CopyToAsync(stream, cancellationToken);
+        try
+        {
+            await using var stream = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            await file.CopyToAsync(stream, cancellationToken);
+        }
+        catch
+        {
+            if (File.Exists(fullPath))
+            {
+                File.Delete(fullPath);
+            }
+            throw;
+        }
 
         return $"/uploads/{fileName}";
     }

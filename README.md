@@ -125,3 +125,23 @@ dotnet run --project PersonalProfileApp
 ![Magic bytes қатесі](docs/screenshots/14-magic-bytes.png)
 
 `fake.png` PNG деп аталғанымен, мазмұны PNG сигнатурасына сәйкес келмейді; «Файлдың мазмұны PNG форматымен сәйкес емес» қатесі шығады.
+
+### 10. Нақты JPEG суреті
+
+![JPEG аватар](docs/screenshots/10-valid-jpeg-result.png)
+
+`valid-jpeg.jpg` GUID атауымен сақталғаннан кейін тізімде JPEG аватар суреті `<img>` ретінде көрінеді.
+
+### 11. Нақты PNG суреті
+
+![PNG аватар](docs/screenshots/11-valid-png-result.png)
+
+`valid-png.png` PNG сигнатурасын өткеннен кейін тізімде аватар суреті ретінде көрсетілген.
+
+### 15. Edit арқылы суретті ауыстыру
+
+![Edit суреттін ауыстыру](docs/screenshots/15-edit-before-save.png)
+
+![Edit нәтижесі](docs/screenshots/15-edit-result.png)
+
+Edit формасында жаңа PNG таңдалғаннан кейін Save басылғанда дерекқор жолы жаңарып, тізімде жаңа аватар көрінеді.
